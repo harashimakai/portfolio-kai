@@ -1,15 +1,22 @@
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { motion } from "motion/react";
 
-import { fadeUpDelayed } from "../../lib/animations";
-import { TABLET_QUERY } from "../../lib/media";
-import type { Project } from "../../types/project";
+import { artOrigin } from "./artOrigin";
+import { enterCard, enterGroup } from "../../lib/motion";
+import {
+  FINE_POINTER_QUERY,
+  PHONE_QUERY,
+  TABLET_QUERY,
+} from "../../lib/media";
+import type { Artwork } from "../../types/artwork";
+
+// Constants
+
+const OPENING = "is-opening";
+const MOSAIC_SIZES = `${PHONE_QUERY} 100vw, 22vw`;
+const CLEAR_MS = 120;
+const SETTLE_MS = 900;
 
 // Types
 
@@ -32,7 +39,7 @@ export type GalleryRow =
     };
 
 interface Props {
-  projects: Project[];
+  artworks: Artwork[];
   onOpen: (index: number) => void;
   layout: Record<string, TileLayout>;
   rows: GalleryRow[];
@@ -41,28 +48,28 @@ interface Props {
 // Gallery
 
 export default function ArtGallery({
-  projects,
+  artworks,
   onOpen,
   layout,
   rows,
 }: Props) {
-  const indexOf = (id: string) => projects.findIndex((p) => p.id === id);
+  const indexOf = (id: string) => artworks.findIndex((p) => p.id === id);
   const named = new Set(
     rows.flatMap((r) =>
       r.kind === "feature" ? [r.crop, r.natural] : r.ids,
     ),
   );
-  const rest = projects
+  const rest = artworks
     .map((_, i) => i)
-    .filter((i) => !named.has(projects[i].id));
+    .filter((i) => !named.has(artworks[i].id));
 
   const tile = (index: number, role?: "lead" | "fill") => {
-    const project = projects[index];
-    const tileLayout = layout[project.id];
+    const artwork = artworks[index];
+    const tileLayout = layout[artwork.id];
     return (
       <Tile
-        key={project.id}
-        project={project}
+        key={artwork.id}
+        artwork={artwork}
         aspect={role ? undefined : tileLayout?.aspect}
         image={tileLayout?.image}
         position={tileLayout?.position}
@@ -77,11 +84,9 @@ export default function ArtGallery({
     <section className="art-gallery">
       <motion.div
         className="art-layout"
-        variants={fadeUpDelayed}
+        variants={enterGroup}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        custom={0.3}
+        animate="visible"
       >
         {rows.map((row, r) =>
           row.kind === "feature" ? (
@@ -94,8 +99,9 @@ export default function ArtGallery({
                 : [tile(indexOf(row.crop), "fill"), tile(indexOf(row.natural), "lead")]}
             </FeatureRow>
           ) : (
-            <div
+            <motion.div
               key={r}
+              variants={enterCard}
               className={row.columns ? "art-mosaic art-mosaic-custom" : "art-mosaic"}
               style={
                 row.columns
@@ -104,7 +110,7 @@ export default function ArtGallery({
               }
             >
               {row.ids.map((id) => tile(indexOf(id)))}
-            </div>
+            </motion.div>
           ),
         )}
         {rest.length > 0 && (
@@ -173,8 +179,9 @@ function FeatureRow({ row, children }: FeatureRowProps) {
   }, [row.height, row.ratio]);
 
   return (
-    <div
+    <motion.div
       ref={ref}
+      variants={enterCard}
       className={[
         "art-feature",
         row.naturalFirst && "art-feature-lead-first",
@@ -201,15 +208,14 @@ function FeatureRow({ row, children }: FeatureRowProps) {
         />
       )}
       {children}
-    </div>
+    </motion.div>
   );
 }
 
 // Tile
 
 interface TileProps {
-  project: Project;
-  title?: string;
+  artwork: Artwork;
   aspect?: string;
   image?: "thumbnail" | "expanded";
   position?: string;
@@ -218,9 +224,8 @@ interface TileProps {
   onOpen: () => void;
 }
 
-export function Tile({
-  project,
-  title,
+function Tile({
+  artwork,
   aspect,
   image = "thumbnail",
   position,
@@ -229,6 +234,7 @@ export function Tile({
   onOpen,
 }: TileProps) {
   const cropped = Boolean(aspect) || role === "fill";
+  const expanded = image === "expanded";
   const cls = [
     "art-tile",
     role && `art-tile-${role}`,
@@ -242,8 +248,21 @@ export function Tile({
       <button
         type="button"
         className="art-tile-button"
-        onClick={onOpen}
-        aria-label={`Open ${project.title}`}
+        data-art-id={artwork.id}
+        onClick={(event) => {
+          const button = event.currentTarget;
+          const fine = window.matchMedia(FINE_POINTER_QUERY).matches;
+          button.classList.add(OPENING);
+          window.setTimeout(() => button.classList.remove(OPENING), SETTLE_MS);
+          window.setTimeout(
+            () => {
+              artOrigin.set(button.querySelector("img"));
+              onOpen();
+            },
+            fine ? CLEAR_MS : 0,
+          );
+        }}
+        aria-label={`Open ${artwork.title}`}
       >
         <div
           className={cropped ? "art-tile-image art-tile-cropped" : "art-tile-image"}
@@ -251,21 +270,25 @@ export function Tile({
         >
           <img
             src={
-              image === "expanded"
-                ? (project.expandedUrl ?? project.thumbnailUrl)
-                : project.thumbnailUrl
+              expanded
+                ? (artwork.expandedUrl ?? artwork.thumbnailUrl)
+                : artwork.thumbnailUrl
             }
-            alt={project.title}
+            srcSet={expanded ? undefined : artwork.thumbnailSrcSet}
+            sizes={
+              expanded || !artwork.thumbnailSrcSet ? undefined : MOSAIC_SIZES
+            }
+            alt={artwork.title}
             loading="lazy"
             decoding="async"
             style={
-              cropped && (position ?? project.imagePos)
-                ? { objectPosition: position ?? project.imagePos }
+              cropped && (position ?? artwork.imagePos)
+                ? { objectPosition: position ?? artwork.imagePos }
                 : undefined
             }
           />
         </div>
-        <p className="art-tile-title entry-title">{title ?? project.title}</p>
+        <p className="art-tile-title">{artwork.title}</p>
       </button>
     </article>
   );

@@ -1,21 +1,26 @@
 import {
   Accent,
+  Banner,
   Body,
   Bullets,
   Callout,
   Cards,
   CaseStudy,
   Columns,
-  FigureRow,
-  Kicker,
+  Numbered,
+  Group,
+  Options,
   Section,
-  Statement,
-  Steps,
-  Takeaways,
 } from "../../features/case-study";
+import usePageTitle from "../../hooks/usePageTitle";
+import usePreload from "../../hooks/usePreload";
+import type { ImageSource, VideoSource } from "../../types/media";
 
 // Assets
 
+import cover from "../../assets/optimized/putmeon-cover-poster.webp";
+import coverVideo from "../../assets/case-studies/putmeon/cover.mp4";
+import bannerSolution from "../../assets/optimized/putmeon-banner-solution.webp";
 import home1 from "../../assets/optimized/putmeon-home1.webp";
 import home2 from "../../assets/optimized/putmeon-home2.webp";
 import home3 from "../../assets/case-studies/putmeon/home3.mp4";
@@ -28,171 +33,219 @@ import account3Poster from "../../assets/optimized/putmeon-account3-poster.webp"
 import library from "../../assets/optimized/putmeon-library.webp";
 import onboarding from "../../assets/case-studies/putmeon/onboarding.mp4";
 import onboardingPoster from "../../assets/optimized/putmeon-onboarding-poster.webp";
-import wordmark from "../../assets/case-studies/putmeon/wordmark.svg?raw";
+
+// Media
+
+const SCREEN = { width: 402, height: 874 };
+
+const image = (src: string, alt: string): ImageSource => ({
+  src,
+  alt,
+  ...SCREEN,
+});
+
+const video = (src: string, poster: string, label: string): VideoSource => ({
+  src,
+  poster,
+  label,
+  ...SCREEN,
+});
+
+const COVER: ImageSource = {
+  src: cover,
+  alt: "Put Me On",
+  width: 1600,
+  height: 900,
+};
+
+const BANNER_SOLUTION: ImageSource = {
+  src: bannerSolution,
+  alt: "Solution: The Weekly Recommendation",
+  width: 1572,
+  height: 510,
+};
+
+const FIRST_SCREEN = [COVER.src];
+
+// Content
+
+const META = [
+  { label: "Team", lines: ["Solo Project"] },
+  { label: "Role", lines: ["Product Designer"] },
+  { label: "Timeline", lines: ["2 Weeks"] },
+  {
+    label: "Tools & Skills",
+    lines: ["UX Research", "Figma", "Visual Design", "Rapid Prototyping"],
+  },
+];
 
 // Page
 
 export default function PutMeOn() {
+  const ready = usePreload(FIRST_SCREEN);
+
+  usePageTitle("Put Me On");
+
+  if (!ready) return <div className="site-shell-pending" />;
+
   return (
     <CaseStudy
       slug="putmeon"
-      title="Put Me On"
-      logoSvg={wordmark}
-      subtitle="a social music discovery platform / case study"
-      meta={[
-        { label: "Team", lines: ["Solo Project"] },
-        { label: "Role", lines: ["Product Designer"] },
-        { label: "Timeline", lines: ["2 Weeks"] },
-        {
-          label: "Tools & Skills",
-          lines: ["UX Research", "Figma", "Visual Design", "Rapid Prototyping"],
-        },
-      ]}
+      title="A social music discovery app built around one weekly pick"
+      cover={COVER}
+      video={coverVideo}
+      meta={META}
     >
-      <Section label="Overview">
-        <Statement>
-          Problem: Music discovery currently <br />
-          feels <Accent>ingenuous</Accent> and <Accent>algorithmic.</Accent>
-        </Statement>
+      <Section
+        label="Overview"
+        title={
+          <>
+            Problem: Music discovery currently feels{" "}
+            <Accent>impersonal</Accent> and <Accent>algorithmic.</Accent>
+          </>
+        }
+      >
         <Body>
-          Platforms like Spotify have been trying to maximize engagement through
-          an infinite reels-style feed, but have lost something essential in the
-          process.
+          <p>
+            Platforms like Spotify optimize for engagement with infinite,
+            reels-style feeds, and the personal side of sharing music gets
+            lost.
+          </p>
         </Body>
-        <Callout
-          label="Objective"
-          text={
-            <>
-              How might we help users{" "}
-              <Accent>escape repetitive listening</Accent> habits and{" "}
-              <Accent>discover new music</Accent> through friends and fellow
-              music lovers?
-            </>
-          }
-        />
+        <Callout label="Objective">
+          How might we help users <Accent>escape repetitive listening</Accent>{" "}
+          habits and <Accent>discover new music</Accent> through friends and
+          fellow music lovers?
+        </Callout>
       </Section>
-      <Section label="Process">
-        <Statement>How I approached the problem</Statement>
-        <Steps
+      <Section
+        label="Process"
+        title="How I approached the problem"
+      >
+        <Columns
           items={[
             {
               title: "Research",
-              body: "Conducted five user interviews and looked through online discussions to better understand the problem space.",
+              text: "Ran five user interviews and reviewed online discussions to map the problem space.",
             },
             {
               title: "Ideation",
-              body: "Used user research findings to identify main priorities and pain points that addressed the user's feedback.",
+              text: "Synthesized findings into key pain points and design priorities.",
             },
             {
               title: "Prototyping",
-              body: "Began by creating a wireframe, addressing each issue before converting my ideas to a hi-fi prototype in Figma.",
+              text: "Wireframed a solution for each pain point, then built a high-fidelity prototype in Figma.",
             },
             {
               title: "Iteration",
-              body: "Created three versions of the home and about screens, refining to reduce friction and improve visual design.",
+              text: "Iterated through three versions of the home and account screens to reduce friction and refine the visual design.",
             },
           ]}
         />
       </Section>
-      <Section label="User research">
-        <Statement>Based on interviews, here’s what I found:</Statement>
+      <Section
+        label="User Research"
+        title="Key insights from user interviews"
+      >
         <Cards
           items={[
             {
               title: "1.",
-              lines: [
-                "Users disapprove of music apps modeled after TikTok, Instagram, or YouTube to maximize active usage rather than passive listening",
-              ],
+              text: "Users dislike music apps that copy TikTok-style feeds to maximize screen time over listening.",
             },
             {
               title: "2.",
-              lines: [
-                "Users report information overload: audiobook and podcast recommendations clutter the discovery page and make discovering new music more difficult",
-              ],
+              text: "Users feel information overload: podcast and audiobook recommendations crowd the discovery page and bury new music.",
             },
             {
               title: "3.",
-              lines: [
-                "Users want more emphasis on album art and social aspects of music discovery",
-              ],
+              text: "Users want more emphasis on album art and social aspects of music discovery.",
             },
           ]}
         />
-        <Statement>
-          I identified two distinct user bases, and the goals they share
-        </Statement>
-        <Cards
-          className="study-gradient-cards"
-          items={[
-            {
-              title: "Enjoyers",
-              lines: [
-                "Love music, but don't chase discovery",
-                "Want a new favorite song without effort",
-                "Trust their friends' taste more than playlists",
-              ],
-            },
-            {
-              title: "Both",
-              lines: [
-                "Want to see what their friends are loving right now",
-                "Discover music without having to search through extensive playlists",
-                "Connect and stay in touch with friends through music",
-              ],
-            },
-            {
-              title: "Explorers",
-              lines: [
-                "Want to diversify their taste",
-                "Actively seek new genres and artists",
-                "Feel like their recommendations are too algorithmic",
-              ],
-            },
-          ]}
-        />
+        <Group title="I identified two distinct user bases, and the goals they share">
+          <Cards
+            items={[
+              {
+                title: "Enjoyers",
+                bullets: [
+                  "Love music, but don't chase discovery",
+                  "Want a new favorite song without effort",
+                  "Trust their friends' taste more than playlists",
+                ],
+              },
+              {
+                title: "Both",
+                bullets: [
+                  "Want to see what their friends are loving right now",
+                  "Discover music without having to search through extensive playlists",
+                  "Connect and stay in touch with friends through music",
+                ],
+              },
+              {
+                title: "Explorers",
+                bullets: [
+                  "Want to diversify their taste",
+                  "Actively seek new genres and artists",
+                  "Feel like their recommendations are too algorithmic",
+                ],
+              },
+            ]}
+          />
+        </Group>
       </Section>
-      <Section label="Ideation">
-        <Statement>Based on user feedback, what are my priorities?</Statement>
+      <Section
+        label="Ideation"
+        title="Based on user feedback, what are my priorities?"
+      >
         <Columns
           items={[
             {
               title: "Key Elements",
-              lines: [
-                "Make process of discovering music more socially driven",
-                "As this is a social app, finding your friends should be easy",
-                "Counters information overload and allows users to slow down and listen to music rather than consume it",
-                "Emphasis on album artwork",
+              bullets: [
+                "Make discovery socially driven",
+                "Make finding friends frictionless",
+                "Counter information overload so users slow down and listen",
+                "Put album art front and center",
               ],
             },
             {
               title: "Additional Features",
-              lines: [
+              bullets: [
                 "Added onboarding flow to introduce new features and reduce friction",
                 "Added 'Save' feature integrated with music platforms so users can save songs without leaving the app",
               ],
             },
           ]}
         />
-        <Statement>
-          Solution: The <Accent>Weekly Recommendation</Accent>
-        </Statement>
-        <Body>
-          Each friend shares <Accent>one pick</Accent> per week. Your home page
-          shows you your friend's recommendations, one song at a time. By only
-          allowing users one pick per week, Put Me On forces users to slow down
-          and think about their recommendations. There's no infinite feed or
-          algorithms, everything is chosen intentionally by people you know.
-        </Body>
+        <Group
+          title={
+            <>
+              Solution: The <Accent>Weekly Recommendation</Accent>
+            </>
+          }
+        >
+          <Banner image={BANNER_SOLUTION} />
+          <Body>
+            <p>
+              Each friend shares <Accent>one pick</Accent> per week. Your home
+              page shows you your friends’ recommendations, one song at a time.
+              Limiting everyone to one pick a week makes each recommendation
+              intentional. There’s no infinite feed and no algorithm: every
+              song is chosen by someone you know.
+            </p>
+          </Body>
+        </Group>
       </Section>
-      <Section label="Prototyping + iteration">
-        <Statement>The Home Page: Iterations</Statement>
-        <FigureRow
-          sequence
+      <Section
+        label="Iteration"
+        title="Home page iterations"
+      >
+        <Options
           items={[
             {
-              src: home1,
-              alt: "Home page, iteration 1",
-              label: "Iteration 1",
+              title: "Iteration 1",
+              media: image(home1, "Home page, iteration 1"),
               pros: ["Each friend's pick gets its own card with album art"],
               cons: [
                 "Stacked cards lead to information overload",
@@ -200,9 +253,8 @@ export default function PutMeOn() {
               ],
             },
             {
-              src: home2,
-              alt: "Home page, iteration 2",
-              label: "Iteration 2",
+              title: "Iteration 2",
+              media: image(home2, "Home page, iteration 2"),
               pros: [
                 "The record player motif shows off the album art",
                 "Only showing one song at a time forces listeners to slow down",
@@ -210,135 +262,123 @@ export default function PutMeOn() {
               cons: ["Full-width navbar adds visual weight"],
             },
             {
-              src: home3,
-              poster: home3Poster,
-              alt: "Home page, final",
-              label: "Final prototype",
+              title: "Final prototype",
+              media: video(home3, home3Poster, "Home page, final prototype"),
+              final: true,
               pros: [
-                "Pill navbar floats over the page, reducing visual hierarchy",
+                "Pill navbar floats over the page, reducing visual weight",
                 "Album art and the current pick stay in focus",
               ],
-              cons: [],
             },
           ]}
         />
-        <hr className="study-divider" />
-        <Statement>The About Page: Iterations</Statement>
-        <FigureRow
-          sequence
+        <Group title="Account page iterations">
+          <Options
+            items={[
+              {
+                title: "Iteration 1",
+                media: image(account1, "Account page, iteration 1"),
+                pros: ["Weekly pick and past picks live in one place"],
+                cons: [
+                  "Past picks are a plain text list that takes effort to read",
+                  "No way to find or add friends",
+                ],
+              },
+              {
+                title: "Iteration 2",
+                media: image(account2, "Account page, iteration 2"),
+                pros: [
+                  "Record player matches the home page",
+                  "Album thumbnails make past picks quick to scan",
+                ],
+                cons: ["Still no way to connect with friends"],
+              },
+              {
+                title: "Final prototype",
+                media: video(
+                  account3,
+                  account3Poster,
+                  "Account page, final prototype",
+                ),
+                final: true,
+                pros: [
+                  "Sync contacts and share profile make connecting frictionless",
+                  "Visual history of past picks means less to read",
+                ],
+              },
+            ]}
+          />
+        </Group>
+      </Section>
+      <Section
+        label="Final Screens"
+        title="The finishing touches"
+      >
+        <Options
           items={[
             {
-              src: account1,
-              alt: "Account page, iteration 1",
-              label: "Iteration 1",
-              pros: ["Weekly pick and past picks live in one place"],
-              cons: [
-                "Past picks are a plain text list that takes effort to read",
-                "No way to find or add friends",
-              ],
+              title: "Library page",
+              media: image(library, "Library page, final"),
             },
             {
-              src: account2,
-              alt: "Account page, iteration 2",
-              label: "Iteration 2",
-              pros: [
-                "Record player matches the home page",
-                "Album thumbnails make past picks quick to scan",
-              ],
-              cons: ["Still no way to connect with friends"],
+              title: "Onboarding page",
+              media: video(
+                onboarding,
+                onboardingPoster,
+                "Onboarding flow, final",
+              ),
             },
             {
-              src: account3,
-              poster: account3Poster,
-              alt: "Account page, final",
-              label: "Final prototype",
-              pros: [
-                "Sync contacts and share profile make connecting frictionless",
-                "Visual history of past picks means less to read",
-              ],
-              cons: [],
+              title: "Save to library toast",
+              media: image(
+                homePopup,
+                "Home page with a saved-to-library toast",
+              ),
             },
           ]}
         />
       </Section>
-      <Section label="Additional screens">
-        <Statement>The finishing touches</Statement>
-        <FigureRow
-          sequence={false}
-          items={[
-            {
-              src: library,
-              alt: "Library page, final",
-              label: "Library page",
-              pros: [],
-              cons: [],
-            },
-            {
-              src: onboarding,
-              poster: onboardingPoster,
-              alt: "Onboarding flow, final",
-              label: "Onboarding page",
-              pros: [],
-              cons: [],
-            },
-            {
-              src: homePopup,
-              alt: "Home page with a saved-to-library toast",
-              label: "Save to library toast",
-              pros: [],
-              cons: [],
-            },
-          ]}
-        />
-      </Section>
-      <Section label="Reflection">
-        <Statement>If I had more time, I would’ve…</Statement>
+      <Section
+        label="Reflection"
+        title="What I’d do next"
+      >
         <Bullets
-          grid
           items={[
-            <>
-              Spent longer <Accent>ideating wireframes</Accent> and app
-              structure — specifically the organization of the library page.
-            </>,
-            <>
-              Explored this concept as an <Accent>integrated feature</Accent>{" "}
-              within Spotify as opposed to an independent app.
-            </>,
-            <>
-              Conducted <Accent>more formalized research</Accent> — possibly
-              through a survey to reach a wider base of users.
-            </>,
+            "Explore more wireframe directions, especially the library page’s information architecture.",
+            "Test the concept as a feature inside Spotify instead of a standalone app.",
+            "Validate with structured research, such as a survey with a larger sample.",
           ]}
         />
-        <Kicker>Takeaways</Kicker>
-        <Takeaways
-          items={[
-            {
-              title: (
-                <>
-                  First <Accent>Figma</Accent> experience
-                </>
-              ),
-              body: "Picked up Figma in two weeks, going from using squares instead of frames to fully animated components by learning from more experienced designers.",
-            },
-            {
-              title: (
-                <>
-                  First <Accent>UI/UX case study</Accent> experience
-                </>
-              ),
-              body: "Learned how a UX case study comes together — navigating brainstorming, user research, and iterations while building lo-fi and hi-fi prototypes along the way.",
-            },
-            {
-              title: (
-                <>
-                  User Research: Designing with <Accent>empathy</Accent>
-                </>
-              ),
-              body: "I realized that design is about much more than how aesthetically pleasing something looks. Every aspect of a product must have intention and care behind it to truly improve users' lives.",
-            },
-          ]}
-        />
+        <Group title="Takeaways">
+          <Numbered
+            items={[
+              {
+                title: (
+                  <>
+                    Learning <Accent>Figma</Accent> fast
+                  </>
+                ),
+                text: "Picked up Figma in two weeks, going from using squares instead of frames to fully animated components by learning from more experienced designers.",
+              },
+              {
+                title: (
+                  <>
+                    Running an <Accent>end-to-end UX process</Accent>
+                  </>
+                ),
+                text: "Learned how a UX case study comes together — navigating brainstorming, user research, and iterations while building lo-fi and hi-fi prototypes along the way.",
+              },
+              {
+                title: (
+                  <>
+                    Designing with <Accent>empathy</Accent>
+                  </>
+                ),
+                text: "Good design goes beyond aesthetics: every decision should be intentional and grounded in what users need.",
+              },
+            ]}
+          />
+        </Group>
       </Section>
     </CaseStudy>
   );

@@ -1,0 +1,32 @@
+/* Pointer label */
+
+.pointer-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.pointer-label-pill {
+  display: block;
+  padding: 6px 10px;
+  font-family: var(--font-family-sans);
+  font-size: var(--body-small-size);
+  line-height: var(--body-small-line);
+  white-space: nowrap;
+  color: var(--label-ink);
+  background-color: color-mix(in srgb, var(--label-bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform-origin: 0 0;
+}
+
+.pointer-label-size {
+  position: relative;
+  display: block;
+}
+
+.pointer-label-text {
+  display: inline-block;
+}

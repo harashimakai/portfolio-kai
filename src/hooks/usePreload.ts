@@ -4,10 +4,20 @@ import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_TIMEOUT_MS = 1200;
 
+// Types
+
+interface Picture {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+}
+
+type Preload = string | Picture;
+
 // Hook
 
 export default function usePreload(
-  urls: readonly string[],
+  sources: readonly Preload[],
   timeout = DEFAULT_TIMEOUT_MS,
 ) {
   const [ready, setReady] = useState(false);
@@ -15,9 +25,13 @@ export default function usePreload(
 
   useEffect(() => {
     let alive = true;
-    const decodes = urls.map((src) => {
+    const decodes = sources.map((source) => {
       const img = new Image();
-      img.src = src;
+      const picture: Picture =
+        typeof source === "string" ? { src: source } : source;
+      if (picture.sizes) img.sizes = picture.sizes;
+      if (picture.srcSet) img.srcset = picture.srcSet;
+      img.src = picture.src;
       keep.current.push(img);
       return img.decode().catch(() => undefined);
     });
@@ -30,7 +44,7 @@ export default function usePreload(
     return () => {
       alive = false;
     };
-  }, [urls, timeout]);
+  }, [sources, timeout]);
 
   useEffect(() => {
     if (ready) keep.current = [];

@@ -1,0 +1,48 @@
+/* Kalice */
+
+@font-face {
+  font-family: "Kalice";
+  src: url("../assets/fonts/Kalice-Regular.woff2") format("woff2"),
+    url("../assets/fonts/Kalice-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalice";
+  src: url("../assets/fonts/Kalice-Italic.woff2") format("woff2"),
+    url("../assets/fonts/Kalice-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Libre Baskerville */
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("../assets/fonts/LibreBaskerville-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("../assets/fonts/LibreBaskerville-Italic-Variable.woff2")
+    format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Geist */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

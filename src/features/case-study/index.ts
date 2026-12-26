@@ -1,16 +1,26 @@
 // Page
 
 export { default as CaseStudy } from "./CaseStudy";
-export { Section, Split } from "./Section";
+export { Group, Section } from "./StudySection";
 
 // Text blocks
 
-export { Accent, Body, Bullets, Callout, Kicker, Quotes, Statement } from "./TextBlocks";
+export {
+  Accent,
+  Banner,
+  Body,
+  Bullets,
+  Callout,
+  Subheading,
+  Titled,
+} from "./StudyText";
+export { default as Prompts } from "./StudyPrompts";
+export { default as Carousel } from "./StudyCarousel";
 
 // List blocks
 
-export { Cards, Columns, Stats, Steps, Takeaways } from "./ListBlocks";
+export { Cards, Columns, Numbered, Quotes, Stats } from "./StudyLists";
 
 // Media blocks
 
-export { AnnotatedImage, Decision, FigureRow, ImageRow, Options, Video, WideImage } from "./MediaBlocks";
+export { Figures, Media, Options } from "./StudyMedia";

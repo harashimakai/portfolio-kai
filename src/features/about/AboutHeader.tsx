@@ -1,51 +1,78 @@
+import { useRef } from "react";
+import type { CSSProperties } from "react";
 import { motion } from "motion/react";
-import { fadeUpDelayed, staggerContainer } from "../../lib/animations";
-import { EMAILS, LINKS } from "../../data/site";
-import Arrow from "../../components/ui/Arrow";
 
-// Links
+import useGridSpan from "../../hooks/useGridSpan";
+import { rowWidth } from "../../lib/grid";
+import { enterItem, enterLead } from "../../lib/motion";
+import { ABOUT_LINKS } from "../../data/about";
 
-const HEADER_LINKS = [
-  { label: "Résumé", href: LINKS.resume, external: true },
-  { label: "Email", href: `mailto:${EMAILS.personal}`, external: false },
-  { label: "LinkedIn", href: LINKS.linkedin, external: true },
-];
+// Constants
+
+const ARROW_SPACE = "\u00a0\u2002";
+const MIN_SPAN = 3;
+const MIN_GAP = 4;
+
+// Helpers
+
+const linksWidth = (links: HTMLElement) => rowWidth(links, MIN_GAP);
 
 // Header
 
 export default function AboutHeader() {
+  const headerRef = useRef<HTMLElement>(null);
+  const linksRef = useRef<HTMLUListElement>(null);
+  const span = useGridSpan(headerRef, linksRef, linksWidth, MIN_SPAN);
+
   return (
-    <section className="about-content">
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
+    <header
+      ref={headerRef}
+      className="about-header page-grid"
+    >
+      <motion.h1
+        className="about-title"
+        variants={enterLead}
       >
-        <div className="about-status">
-          <motion.h1
-            className="about-hero display"
-            variants={fadeUpDelayed}
-            custom={0.15}
-          >
-            KAI H<span className="font-ss04">A</span>RASHIMA
-          </motion.h1>
-          <div className="about-status-links">
-            {HEADER_LINKS.map(({ label, href, external }, i) => (
-              <motion.a
-                key={label}
-                href={href}
-                target={external ? "_blank" : undefined}
-                variants={fadeUpDelayed}
-                custom={0.3 + i * 0.15}
+        Kai Harashima
+      </motion.h1>
+      {/* Links */}
+      <motion.ul
+        ref={linksRef}
+        className="about-links"
+        style={{ "--about-links-span": span } as CSSProperties}
+        variants={enterItem}
+      >
+        {ABOUT_LINKS.map(({ label, href, external }) => (
+          <li key={label}>
+            <a
+              className="about-link link-underline"
+              href={href}
+              data-text={label + ARROW_SPACE}
+              {...(external && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
+            >
+              {label}
+              <span
+                className="about-link-arrow"
+                aria-hidden="true"
               >
-                <span className="text-label underline-hover">
-                  {label} <Arrow dir="ne" />
-                </span>
-              </motion.a>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    </section>
+                {ARROW_SPACE}
+                <svg
+                  viewBox="3.5 3.5 9 9"
+                  focusable="false"
+                >
+                  <path
+                    d="M3.76 12.24l8.48-8.48M4.46 3.76h7.78v7.78"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))}
+      </motion.ul>
+    </header>
   );
 }

@@ -1,0 +1,98 @@
+/* Nav */
+
+.site-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 6;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--nav-h);
+  padding: 0 var(--grid-margin);
+}
+
+.site-nav-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-glass);
+  -webkit-backdrop-filter: blur(12px) brightness(var(--grain-lift));
+  backdrop-filter: blur(12px) brightness(var(--grain-lift));
+  box-shadow:
+    inset 0 -1px 0 var(--color-glass-edge),
+    0 1px 0 var(--color-glass-rule);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.site-nav.is-hidden {
+  visibility: hidden;
+}
+
+/* Grain */
+
+.site-nav-grain {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 7;
+  height: var(--nav-h);
+  opacity: calc(var(--glass, 0) * var(--grain-opacity));
+}
+
+/* Logo */
+
+.site-nav-logo {
+  position: relative;
+  display: block;
+  width: 38px;
+  height: 32.5126px;
+  color: var(--color-icon-default);
+}
+
+.site-nav-logo:hover {
+  color: var(--color-icon-default);
+}
+
+.site-nav-logo::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.site-nav-logo.is-expanded::before {
+  right: calc(-12px - var(--mark-reach, 0px));
+}
+
+.site-nav-logo .wordmark {
+  pointer-events: none;
+}
+
+/* Links */
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: calc(var(--grid-columns) - var(--links-span) + 1) / -1;
+}
+
+.site-nav-link {
+  white-space: nowrap;
+}
+
+.site-nav-link::before {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+
+/* Media queries */
+
+@media (min-width: 768px) {
+  .site-nav[data-columns="12"] {
+    --grid-columns: 12;
+  }
+}

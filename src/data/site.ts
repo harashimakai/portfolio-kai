@@ -1,9 +1,22 @@
-import { studyPaths } from "./caseStudies";
+// Paths
 
-// Intro
+export const HOME_PATH = "/";
+export const ABOUT_PATH = "/about";
+export const CUAPTS_PATH = "/cuapts";
+export const WORK_PATH = "/work";
+export const PUTMEON_PATH = "/putmeon";
+export const ART_PATH = "/art";
+export const TEMPLATE_PATH = "/template";
 
-export const INTRO =
-  "I’m Kai, a student at Cornell exploring the intersection of computer science and design.";
+// Helpers
+
+const clean = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
+
+export const isSamePath = (a: string, b: string) => clean(a) === clean(b);
+
+// Case studies
+
+const studyPaths = [CUAPTS_PATH, PUTMEON_PATH];
 
 // Nav
 
@@ -14,10 +27,10 @@ interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: "/", label: "Home" },
-  { to: "/work", label: "Work", alsoActive: studyPaths },
-  { to: "/art", label: "Art" },
-  { to: "/about", label: "About" },
+  { to: HOME_PATH, label: "Home" },
+  { to: WORK_PATH, label: "Work", alsoActive: studyPaths },
+  { to: ART_PATH, label: "Art" },
+  { to: ABOUT_PATH, label: "About" },
 ];
 
 // Emails
@@ -38,10 +51,13 @@ export const LINKS = {
   dti: "https://new.cornelldti.org/",
 };
 
-// Socials
+// Footer
 
-export const SOCIALS = [
-  { label: "Instagram", href: LINKS.instagram },
-  { label: "LinkedIn", href: LINKS.linkedin },
-  { label: "Github", href: LINKS.github },
-];
+export const FOOTER_NAME = "Kai Harashima";
+export const FOOTER_BIO =
+  " is a student at Cornell exploring the intersection of computer science and design.";
+export const FOOTER_COLOPHON =
+  "This site was built in React, designed in Figma. Typeset in Kalice and Geist.";
+export const FOOTER_TYPEFACE = "Kalice";
+export const FOOTER_PLACE = "New York";
+export const FOOTER_TIME_ZONE = "America/New_York";

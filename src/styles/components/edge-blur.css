@@ -1,0 +1,75 @@
+/* Edge blur */
+
+.edge-blur {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  height: 80px;
+  pointer-events: none;
+}
+
+/* Layers */
+
+.edge-blur-layer {
+  --band: 12.5%;
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--layer) * var(--band)),
+    #000 calc((var(--layer) + 1) * var(--band)),
+    #000 calc((var(--layer) + 2) * var(--band)),
+    transparent calc((var(--layer) + 3) * var(--band))
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--layer) * var(--band)),
+    #000 calc((var(--layer) + 1) * var(--band)),
+    #000 calc((var(--layer) + 2) * var(--band)),
+    transparent calc((var(--layer) + 3) * var(--band))
+  );
+}
+
+.edge-blur-layer:nth-child(1) {
+  --layer: 0;
+  --blur: 0.1953px;
+}
+
+.edge-blur-layer:nth-child(2) {
+  --layer: 1;
+  --blur: 0.3906px;
+}
+
+.edge-blur-layer:nth-child(3) {
+  --layer: 2;
+  --blur: 0.7813px;
+}
+
+.edge-blur-layer:nth-child(4) {
+  --layer: 3;
+  --blur: 1.5625px;
+}
+
+.edge-blur-layer:nth-child(5) {
+  --layer: 4;
+  --blur: 3.125px;
+}
+
+.edge-blur-layer:nth-child(6) {
+  --layer: 5;
+  --blur: 6.25px;
+}
+
+.edge-blur-layer:nth-child(7) {
+  --layer: 6;
+  --blur: 12.5px;
+}
+
+.edge-blur-layer:nth-child(8) {
+  --layer: 7;
+  --blur: 25px;
+}

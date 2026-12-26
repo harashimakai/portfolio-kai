@@ -1,0 +1,29 @@
+/* Cover */
+
+.site-shell-cover {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--nav-h);
+  background-color: var(--color-bg-surface);
+  clip-path: inset(0);
+}
+
+/* Main */
+
+.site-shell-main {
+  display: flow-root;
+}
+
+.site-shell.is-leaving .site-shell-main {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-leave);
+}
+
+.site-shell-main:focus {
+  outline: none;
+}
+
+.site-shell-pending {
+  min-height: 100svh;
+}

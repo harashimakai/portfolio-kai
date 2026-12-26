@@ -1,0 +1,98 @@
+/* Wordmark */
+
+.wordmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10.441px;
+  width: max-content;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.wordmark-word {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.wordmark-word-first {
+  z-index: 1;
+}
+
+.wordmark-word-last {
+  will-change: transform;
+}
+
+/* Glyphs */
+
+.wordmark-glyph {
+  display: block;
+  flex-shrink: 0;
+  height: 35.9822px;
+  background-color: currentColor;
+  -webkit-mask: center / 100% 100% no-repeat;
+  mask: center / 100% 100% no-repeat;
+}
+
+.wordmark-glyph-k {
+  width: 37.4215px;
+  margin-right: -3px;
+  -webkit-mask-image: url("../../assets/home/wordmark-k.svg");
+  mask-image: url("../../assets/home/wordmark-k.svg");
+}
+
+.wordmark-cut {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  margin: -12px -14px -12px -12px;
+}
+
+.wordmark-cut-layer {
+  display: block;
+  padding: 12px;
+}
+
+.wordmark-cut-mid,
+.wordmark-cut-soft {
+  position: absolute;
+  inset: 0;
+}
+
+.wordmark-cut-mid {
+  filter: blur(1.5px);
+}
+
+.wordmark-cut-soft {
+  filter: blur(4px);
+}
+
+.wordmark-glyph-h {
+  width: 40.0431px;
+  -webkit-mask-image: url("../../assets/home/wordmark-h.svg");
+  mask-image: url("../../assets/home/wordmark-h.svg");
+}
+
+/* Letters */
+
+.wordmark-letters {
+  display: flex;
+  height: 30.911px;
+  font-family: var(--font-family-serif);
+  font-feature-settings: var(--font-features-serif);
+  font-size: 39.045px;
+  line-height: 30.911px;
+  letter-spacing: 1.3015px;
+}
+
+.wordmark-letter {
+  display: block;
+  will-change: transform, opacity, filter;
+}
+
+.wordmark-letter-italic {
+  font-style: italic;
+}

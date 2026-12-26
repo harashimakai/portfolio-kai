@@ -1,15 +1,16 @@
-import { Children, isValidElement, useMemo, type ReactNode } from "react";
+import { Children, isValidElement, useMemo } from "react";
+import type { ReactNode } from "react";
 
-import MoreStudies from "./MoreStudies";
-import { Section, sectionId, type SectionProps } from "./Section";
-import { StudyHero, type HeroProps } from "./StudyHero";
+import StudyHero from "./StudyHero";
+import type { HeroProps } from "./StudyHero";
 import StudyNav from "./StudyNav";
+import { Section, sectionId } from "./StudySection";
+import type { SectionProps } from "./StudySection";
 
 // Types
 
 interface Props extends HeroProps {
   slug: string;
-  preview?: boolean;
   children: ReactNode;
 }
 
@@ -17,7 +18,7 @@ interface Props extends HeroProps {
 
 function navFrom(children: ReactNode) {
   return Children.toArray(children).flatMap((node) =>
-    isValidElement<SectionProps>(node) && node.type === Section && node.props.label
+    isValidElement<SectionProps>(node) && node.type === Section
       ? [{ id: sectionId(node.props), label: node.props.label }]
       : [],
   );
@@ -25,24 +26,14 @@ function navFrom(children: ReactNode) {
 
 // Page
 
-export default function CaseStudy({
-  slug,
-  preview = false,
-  children,
-  ...hero
-}: Props) {
-  const nav = useMemo(() => navFrom(children), [children]);
+export default function CaseStudy({ slug, children, ...hero }: Props) {
+  const sections = useMemo(() => navFrom(children), [children]);
+
   return (
-    <>
-      <article className="study">
-        <StudyHero {...hero} />
-        <StudyNav sections={nav} />
-        {children}
-      </article>
-      <MoreStudies
-        current={slug}
-        preview={preview}
-      />
-    </>
+    <article className={`study study-${slug}`}>
+      <StudyHero {...hero} />
+      <StudyNav sections={sections} />
+      {children}
+    </article>
   );
 }

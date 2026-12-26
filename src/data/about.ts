@@ -1,3 +1,8 @@
+import type { ImageSource } from "../types/media";
+import { EMAILS, LINKS } from "./site";
+
+import portrait from "../assets/optimized/profile.webp";
+
 // Skills
 
 export const SKILLS = [
@@ -23,7 +28,7 @@ export const SKILLS = [
     items: [
       "Wilderness First Responder",
       "Cancer biology",
-      "In situ hybridization",
+      "In Situ Hybridization",
       "Polymerase Chain Reaction",
       "CRISPR",
     ],
@@ -74,3 +79,20 @@ export const EXPERIENCES = [
     role: "Business Analyst Intern",
   },
 ];
+
+// Links
+
+export const ABOUT_LINKS = [
+  { label: "Résumé", href: LINKS.resume, external: true },
+  { label: "Email", href: `mailto:${EMAILS.personal}`, external: false },
+  { label: "LinkedIn", href: LINKS.linkedin, external: true },
+];
+
+// Portrait
+
+export const ABOUT_PORTRAIT: ImageSource = {
+  src: portrait,
+  alt: "Kai Harashima",
+  width: 1200,
+  height: 1600,
+};

@@ -1,138 +1,97 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 
-import InViewVideo from "../../components/ui/InViewVideo";
-import { fadeUpDelayed, staggerContainer } from "../../lib/animations";
-import useIntroScroll from "./useIntroScroll";
-
-// Constants
-
-const MIN_HERO_OFFSET = 16;
-
-// Hero offset
-
-function useHeroOffset() {
-  const ref = useRef<HTMLElement>(null);
-  const [offset, setOffset] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = ref.current;
-      if (!el) return;
-      const vh = window.innerHeight;
-      if (window.innerWidth <= vh) {
-        setOffset(null);
-        return;
-      }
-      const nav =
-        document.querySelector<HTMLElement>(".navbar")?.offsetHeight ?? 0;
-      setOffset(nav + Math.max(MIN_HERO_OFFSET, (vh - nav - el.offsetHeight) / 2));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  return { ref, offset };
-}
+import LoopVideo from "../../components/ui/LoopVideo";
+import { coverFlight } from "../../lib/coverFlight";
+import { EAGER } from "../../lib/media";
+import { enterCard, enterGroup, enterItem, enterLead } from "../../lib/motion";
+import type { ImageSource } from "../../types/media";
 
 // Types
 
 export interface HeroProps {
   title: string;
-  logoSvg?: string;
-  subtitle: ReactNode;
-  video?: { src: string; poster: string };
-  meta: { label: string; lines: ReactNode[] }[];
+  cover: ImageSource;
+  video?: string;
+  meta: { label: string; lines: string[] }[];
 }
 
 // Hero
 
-export function StudyHero({
-  title,
-  logoSvg,
-  subtitle,
-  video,
-  meta,
-}: HeroProps) {
-  const hero = useHeroOffset();
-  useIntroScroll(hero.ref, Boolean(video));
+export default function StudyHero({ title, cover, video, meta }: HeroProps) {
+  const mediaRef = useRef<HTMLElement>(null);
+  const [arrival] = useState(() => {
+    const flight = coverFlight.current();
+    return flight?.src === cover.src ? flight : null;
+  });
+  const [landing, setLanding] = useState(Boolean(arrival));
+
+  useLayoutEffect(() => {
+    const media = mediaRef.current;
+    if (!landing || !media) return;
+    const { top, left, width, height } = media.getBoundingClientRect();
+    coverFlight.land({ top: top + window.scrollY, left, width, height });
+  }, [landing]);
+
+  useEffect(
+    () => coverFlight.subscribe((flight) => !flight && setLanding(false)),
+    [],
+  );
+
   return (
     <motion.header
-      className={video ? "study-hero has-video" : "study-hero"}
-      style={
-        video && hero.offset !== null ? { paddingTop: hero.offset } : undefined
-      }
-      variants={staggerContainer}
+      className="study-hero page-grid"
+      variants={enterGroup}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      animate={landing ? "hidden" : "visible"}
     >
-      {!video && (
-        <div
-          className="study-hero-bg"
-          aria-hidden="true"
-        />
-      )}
-      {video ? (
-        <>
-          <motion.figure
-            ref={hero.ref}
-            className="study-hero-video"
-            variants={fadeUpDelayed}
-            custom={0.15}
-          >
-            <InViewVideo
-              src={video.src || undefined}
-              poster={video.poster}
-              aria-label={title}
-              autoPlay
-              muted
-              loop
-              playsInline
+      <div className="study-measure">
+        <motion.figure
+          ref={mediaRef}
+          className="study-hero-media"
+          variants={arrival ? undefined : enterCard}
+          style={landing ? { visibility: "hidden" } : undefined}
+        >
+          {video ? (
+            <LoopVideo
+              src={video}
+              poster={arrival?.frame ?? cover.src}
+              label={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              startAt={arrival?.time}
+              hold={landing}
+              eager
             />
-          </motion.figure>
-          <motion.h1
-            className="study-hero-title"
-            variants={fadeUpDelayed}
-            custom={0.3}
-          >
-            {subtitle}
-          </motion.h1>
-        </>
-      ) : (
-        <>
-          <motion.h1
-            className="study-hero-logo"
-            aria-label={title}
-            variants={fadeUpDelayed}
-            custom={0.15}
-            dangerouslySetInnerHTML={{ __html: logoSvg ?? "" }}
-          />
-          <motion.p
-            className="study-hero-subtitle"
-            variants={fadeUpDelayed}
-            custom={0.3}
-          >
-            {subtitle}
-          </motion.p>
-        </>
-      )}
-      {/* Meta */}
-      <dl className="study-hero-meta">
-        {meta.map((col, i) => (
-          <motion.div
-            key={col.label}
-            variants={fadeUpDelayed}
-            custom={0.45 + i * 0.15}
-          >
-            <dt>{col.label}</dt>
-            {col.lines.map((line, j) => (
-              <dd key={j}>{line}</dd>
-            ))}
-          </motion.div>
-        ))}
-      </dl>
+          ) : (
+            <img
+              {...cover}
+              {...EAGER}
+              decoding="async"
+            />
+          )}
+        </motion.figure>
+        <motion.h1
+          className="study-hero-title"
+          variants={enterLead}
+        >
+          {title}
+        </motion.h1>
+        {/* Meta */}
+        <dl className="study-hero-meta">
+          {meta.map(({ label, lines }) => (
+            <motion.div
+              key={label}
+              variants={enterItem}
+            >
+              <dt className="study-hero-meta-label">{label}</dt>
+              {lines.map((line) => (
+                <dd key={line}>{line}</dd>
+              ))}
+            </motion.div>
+          ))}
+        </dl>
+      </div>
     </motion.header>
   );
 }

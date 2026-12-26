@@ -1,0 +1,8 @@
+/* List */
+
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-block);
+  padding: var(--space-block) var(--grid-margin);
+}

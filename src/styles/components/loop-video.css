@@ -1,0 +1,67 @@
+/* Loop video */
+
+.loop-video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.loop-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* Controls */
+
+.loop-video-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--motion-hover-out);
+}
+
+.loop-video:hover .loop-video-controls,
+.loop-video:has(:focus-visible) .loop-video-controls {
+  opacity: 1;
+  transition: opacity var(--motion-hover-in);
+}
+
+.loop-video-control {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--color-icon-inverse);
+  background-color: color-mix(in srgb, var(--color-bg-inverse) 80%, transparent);
+  transition: background-color var(--motion-hover-out);
+}
+
+.loop-video-control svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loop-video-control:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .loop-video-control:hover {
+    background-color: var(--color-bg-inverse);
+    transition: background-color var(--motion-hover-in);
+  }
+}

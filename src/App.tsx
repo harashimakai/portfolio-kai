@@ -1,14 +1,16 @@
-import { Suspense, lazy, useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { lazy, useEffect, useLayoutEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
-import Navbar from "./components/layout/Navbar";
-import MobileMenu from "./components/layout/MobileMenu";
-import Footer from "./components/layout/Footer";
-import Cursor from "./components/ui/Cursor";
-import EmailCopy from "./components/ui/EmailCopy";
-import Home from "./pages/Home";
-import { useTheme } from "./context/ThemeContext";
-import { studyList, studyForPath } from "./data/caseStudies";
+import SiteShell from "./components/layout/SiteShell";
+import {
+  ABOUT_PATH,
+  ART_PATH,
+  CUAPTS_PATH,
+  HOME_PATH,
+  PUTMEON_PATH,
+  TEMPLATE_PATH,
+  WORK_PATH,
+} from "./data/site";
 
 import "./styles/index.css";
 
@@ -19,23 +21,28 @@ const PREFETCH_FALLBACK_MS = 1500;
 // Pages
 
 const pages = {
+  home: () => import("./pages/Home"),
   work: () => import("./pages/Work"),
   art: () => import("./pages/Art"),
   about: () => import("./pages/About"),
-  notFound: () => import("./pages/NotFound"),
+  cuapts: () => import("./pages/case-studies/CuApts"),
+  putmeon: () => import("./pages/case-studies/PutMeOn"),
+  template: () => import("./pages/case-studies/Template"),
 };
-const Work = lazy(pages.work);
-const Art = lazy(pages.art);
-const About = lazy(pages.about);
-const NotFound = lazy(pages.notFound);
-const Template = lazy(() => import("./pages/case-studies/Template"));
-const studyRoutes = studyList.map((d) => ({ ...d, Page: lazy(d.load) }));
+const routes = [
+  { path: HOME_PATH, Page: lazy(pages.home) },
+  { path: WORK_PATH, Page: lazy(pages.work) },
+  { path: ART_PATH, Page: lazy(pages.art) },
+  { path: ABOUT_PATH, Page: lazy(pages.about) },
+  { path: CUAPTS_PATH, Page: lazy(pages.cuapts) },
+  { path: PUTMEON_PATH, Page: lazy(pages.putmeon) },
+  { path: TEMPLATE_PATH, Page: lazy(pages.template) },
+];
 
 // Prefetch
 
 function prefetchPages() {
-  const loaders = [...Object.values(pages), ...studyList.map((d) => d.load)];
-  const run = () => loaders.forEach((load) => load());
+  const run = () => Object.values(pages).forEach((load) => load());
   if ("requestIdleCallback" in window) window.requestIdleCallback(run);
   else setTimeout(run, PREFETCH_FALLBACK_MS);
 }
@@ -43,67 +50,36 @@ function prefetchPages() {
 // App
 
 export default function App() {
-  const { darkMode } = useTheme();
   const { pathname } = useLocation();
-  const study = studyForPath(pathname);
 
   // Effects
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(prefetchPages, []);
 
-  const classes = [
-    darkMode ? "theme-dark" : "theme-light",
-    study && `palette-${study.slug}`,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <div className={classes}>
-      <Navbar />
-      <MobileMenu />
-      <Suspense fallback={null}>
-        <Routes>
+    <Routes>
+      <Route element={<SiteShell />}>
+        {routes.map(({ path, Page }) => (
           <Route
-            path="/"
-            element={<Home />}
+            key={path}
+            path={path}
+            element={<Page />}
           />
-          <Route
-            path="/work"
-            element={<Work />}
+        ))}
+      </Route>
+      <Route
+        path="*"
+        element={
+          <Navigate
+            to={HOME_PATH}
+            replace
           />
-          <Route
-            path="/art"
-            element={<Art />}
-          />
-          <Route
-            path="/about"
-            element={<About />}
-          />
-          {studyRoutes.map(({ slug, path, Page }) => (
-            <Route
-              key={slug}
-              path={path}
-              element={<Page />}
-            />
-          ))}
-          <Route
-            path="/template"
-            element={<Template />}
-          />
-          <Route
-            path="*"
-            element={<NotFound />}
-          />
-        </Routes>
-      </Suspense>
-      <Footer />
-      <Cursor />
-      <EmailCopy />
-    </div>
+        }
+      />
+    </Routes>
   );
 }

@@ -1,16 +1,15 @@
 import { useState } from "react";
 
-import { expandedProjects } from "../data/projects";
-import ArtGallery, {
-  type GalleryRow,
-  type TileLayout,
-} from "../features/art/ArtGallery";
-import Lightbox from "../components/ui/Lightbox";
+import { expandedArtworks } from "../data/art";
+import ArtGallery from "../features/art/ArtGallery";
+import type { GalleryRow, TileLayout } from "../features/art/ArtGallery";
+import ArtLightbox from "../features/art/ArtLightbox";
+import usePageTitle from "../hooks/usePageTitle";
 import usePreload from "../hooks/usePreload";
 
 // Layout
 
-const fit = "calc(100dvh - var(--nav-height) - 2 * var(--space-gap) - 64px)";
+const fit = "calc(100dvh - var(--nav-h) - 2 * var(--art-gap) - 64px)";
 
 const rows: GalleryRow[] = [
   {
@@ -37,27 +36,33 @@ const layout: Record<string, TileLayout> = {
   },
 };
 
-const thumbnails = expandedProjects.map((p) => p.thumbnailUrl);
+const [lead] = rows;
+const firstIds = lead.kind === "feature" ? [lead.natural, lead.crop] : lead.ids;
+const firstScreen = expandedArtworks
+  .filter((p) => firstIds.includes(p.id))
+  .map((p) => p.thumbnailUrl);
 
 // Page
 
 export default function Art() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const ready = usePreload(thumbnails);
+  const ready = usePreload(firstScreen);
 
-  if (!ready) return <div className="page-pending" />;
+  usePageTitle("Art");
+
+  if (!ready) return <div className="site-shell-pending" />;
 
   return (
     <>
-      <h1 className="visually-hidden">Art</h1>
+      <h1 className="sr-only">Art</h1>
       <ArtGallery
-        projects={expandedProjects}
+        artworks={expandedArtworks}
         onOpen={setOpenIndex}
         rows={rows}
         layout={layout}
       />
-      <Lightbox
-        projects={expandedProjects}
+      <ArtLightbox
+        artworks={expandedArtworks}
         index={openIndex}
         onChange={setOpenIndex}
       />

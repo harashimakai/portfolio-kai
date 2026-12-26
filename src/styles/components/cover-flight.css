@@ -1,0 +1,41 @@
+/* Cover flight */
+
+.cover-flight {
+  position: fixed;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cover-flight img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Squircle */
+
+@supports (corner-shape: squircle) {
+  .site-shell .cover-flight,
+  .site-shell .work-card-image,
+  .site-shell .study-hero-media {
+    border-radius: 28px;
+    corner-shape: squircle;
+  }
+}
+
+@media (max-width: 767px) {
+  .cover-flight {
+    border-radius: 12px;
+  }
+  @supports (corner-shape: squircle) {
+    .site-shell .cover-flight,
+    .site-shell .work-card-image,
+    .site-shell .study-hero-media {
+      border-radius: 18px;
+    }
+  }
+}

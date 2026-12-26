@@ -1,15 +1,20 @@
-import AboutHeader from "../features/about/AboutHeader";
-import AboutBio from "../features/about/AboutBio";
-import AboutDetails from "../features/about/AboutDetails";
-import AboutQuotes from "../features/about/AboutQuotes";
+import AboutView from "../features/about/AboutView";
+import usePageTitle from "../hooks/usePageTitle";
+import usePreload from "../hooks/usePreload";
+import { ABOUT_PORTRAIT } from "../data/about";
+
+// Content
+
+const firstScreen = [ABOUT_PORTRAIT.src];
+
+// Page
 
 export default function About() {
-  return (
-    <>
-      <AboutHeader />
-      <AboutBio />
-      <AboutDetails />
-      <AboutQuotes />
-    </>
-  );
+  const ready = usePreload(firstScreen);
+
+  usePageTitle("About");
+
+  if (!ready) return <div className="site-shell-pending" />;
+
+  return <AboutView />;
 }

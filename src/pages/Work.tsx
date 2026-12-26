@@ -1,19 +1,25 @@
-import CaseStudyList from "../features/case-study/CaseStudyList";
-import { studyList, toCard } from "../data/caseStudies";
+import WorkList from "../features/work/WorkList";
+import usePageTitle from "../hooks/usePageTitle";
+import usePreload from "../hooks/usePreload";
+import { WORK_ITEMS } from "../data/work";
 
-const studies = studyList.map(toCard);
+// Content
+
+const firstScreen = [WORK_ITEMS[0].image];
 
 // Page
 
 export default function Work() {
+  const ready = usePreload(firstScreen);
+
+  usePageTitle("Work");
+
+  if (!ready) return <div className="site-shell-pending" />;
+
   return (
-    <>
-      <h1 className="visually-hidden">Work</h1>
-      <CaseStudyList
-        studies={studies}
-        className="case-list"
-        delay={0.3}
-      />
-    </>
+    <div className="work">
+      <h1 className="sr-only">Work</h1>
+      <WorkList items={WORK_ITEMS} />
+    </div>
   );
 }

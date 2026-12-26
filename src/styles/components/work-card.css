@@ -1,0 +1,88 @@
+/* Card */
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: gap var(--motion-reflow);
+}
+
+.work-card-image {
+  aspect-ratio: 1056 / 594;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  transition: border-radius var(--motion-reflow);
+}
+
+.work-card-image :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-slow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover .work-card-image :is(img, video) {
+    transform: scale(1.03);
+  }
+}
+
+/* Meta */
+
+.work-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--grid-gutter);
+}
+
+.work-card-text {
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.work-card-title {
+  color: var(--color-text-primary);
+}
+
+.work-card-slash,
+.work-card-summary,
+.work-card-info {
+  color: var(--color-text-secondary);
+}
+
+.work-card-summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.work-card-info {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Media queries */
+
+@media (max-width: 767px) {
+  .work-card {
+    gap: 12px;
+  }
+  .work-card-image {
+    border-radius: 12px;
+  }
+  .work-card-meta {
+    flex-direction: column;
+    gap: 0;
+  }
+  .work-card-text {
+    flex-direction: column;
+    gap: 0;
+    white-space: normal;
+  }
+  .work-card-slash {
+    display: none;
+  }
+}
