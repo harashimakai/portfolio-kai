@@ -357,6 +357,7 @@ export default function CuApts() {
           ]}
         />
         <Options
+          early
           items={[
             {
               title: "Grid of listing cards",

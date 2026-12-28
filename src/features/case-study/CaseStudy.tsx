@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import StudyHero from "./StudyHero";
 import type { HeroProps } from "./StudyHero";
+import StudyMore from "./StudyMore";
 import StudyNav from "./StudyNav";
 import { Section, sectionId } from "./StudySection";
 import type { SectionProps } from "./StudySection";
@@ -34,6 +35,7 @@ export default function CaseStudy({ slug, children, ...hero }: Props) {
       <StudyHero {...hero} />
       <StudyNav sections={sections} />
       {children}
+      <StudyMore current={slug} />
     </article>
   );
 }

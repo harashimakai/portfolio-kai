@@ -145,7 +145,32 @@ export const NAV_SPREAD_TRANSITION = { duration: 0.6, ease: EASE_OUT_QUINT };
 
 const QUOTE_SHIFT = 16;
 const QUOTE_OUT = 0.25;
+const BADGE_DELAY = 0.7;
 const QUOTE_IN = 0.6;
+
+export const badgeSwap = {
+  initial: { opacity: 0, y: QUOTE_SHIFT / 2, filter: BLUR_TEXT },
+  animate: {
+    opacity: 1,
+    y: 0,
+    filter: BLUR_NONE,
+    transition: {
+      delay: BADGE_DELAY,
+      duration: QUOTE_IN,
+      ease: EASE_OUT_QUINT,
+      filter: {
+        delay: BADGE_DELAY,
+        duration: QUOTE_IN * BLUR_SHARE,
+        ease: EASE_OUT_CUBIC,
+      },
+    },
+  },
+  exit: {
+    opacity: 0,
+    filter: BLUR_TEXT,
+    transition: { duration: QUOTE_OUT, ease: EASE_OUT_CUBIC },
+  },
+};
 
 export const quoteSwap = {
   hidden: (dir: number) => ({

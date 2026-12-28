@@ -67,9 +67,11 @@ export default function Carousel({ label, items }: Props) {
   const [focused, setFocused] = useState(false);
   const calm = useReducedMotion();
   const seen = useInView(rootRef, { amount: IN_VIEW_AMOUNT });
-  const playing = !calm && !stopped && !focused && seen;
-  const action = stopped ? "Play" : "Pause";
   const count = items.length;
+  const many = count > 1;
+  const still = Boolean(calm) || !many;
+  const playing = !still && !stopped && !focused && seen;
+  const action = stopped ? "Play" : "Pause";
   const { index, dir, step } = useSlideshow({
     count,
     playing,
@@ -115,8 +117,8 @@ export default function Carousel({ label, items }: Props) {
           type="button"
           className="study-carousel-stage"
           aria-label={`${action} rotation`}
-          data-pointer-label={calm ? undefined : action}
-          disabled={Boolean(calm)}
+          data-pointer-label={still ? undefined : action}
+          disabled={still}
           onClick={() => setStopped((value) => !value)}
         >
           {items.map(({ title, image }, i) => (
@@ -134,27 +136,33 @@ export default function Carousel({ label, items }: Props) {
             />
           ))}
         </button>
-        <Arrow
-          by={-1}
-          label="Previous slide"
-          controls={`${id}-slides`}
-          onStep={step}
-        />
-        <Arrow
-          by={1}
-          label="Next slide"
-          controls={`${id}-slides`}
-          onStep={step}
-        />
+        {many && (
+          <>
+            <Arrow
+              by={-1}
+              label="Previous slide"
+              controls={`${id}-slides`}
+              onStep={step}
+            />
+            <Arrow
+              by={1}
+              label="Next slide"
+              controls={`${id}-slides`}
+              onStep={step}
+            />
+          </>
+        )}
       </div>
-      <div className="study-carousel-bar">
-        <p
-          className="study-carousel-count"
-          aria-hidden="true"
-        >
-          {index + 1} / {count}
-        </p>
-      </div>
+      {many && (
+        <div className="study-carousel-bar">
+          <p
+            className="study-carousel-count"
+            aria-hidden="true"
+          >
+            {index + 1} / {count}
+          </p>
+        </div>
+      )}
     </motion.div>
   );
 }

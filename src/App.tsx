@@ -5,6 +5,7 @@ import SiteShell from "./components/layout/SiteShell";
 import {
   ABOUT_PATH,
   ART_PATH,
+  CUAPTS_LEGACY_PATH,
   CUAPTS_PATH,
   HOME_PATH,
   PUTMEON_PATH,
@@ -71,6 +72,15 @@ export default function App() {
           />
         ))}
       </Route>
+      <Route
+        path={CUAPTS_LEGACY_PATH}
+        element={
+          <Navigate
+            to={CUAPTS_PATH}
+            replace
+          />
+        }
+      />
       <Route
         path="*"
         element={

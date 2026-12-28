@@ -82,10 +82,16 @@ function Points({ pros = [], cons = [] }: PointsProps) {
 interface OptionsProps {
   items: Option[];
   side?: boolean;
+  early?: boolean;
 }
 
-export function Options({ items, side = false }: OptionsProps) {
+export function Options({
+  items,
+  side = false,
+  early = false,
+}: OptionsProps) {
   const aspectRatio = ratioOf(items[0].media);
+  const staged = early || items.some(({ final }) => final);
 
   return (
     <motion.div
@@ -107,7 +113,14 @@ export function Options({ items, side = false }: OptionsProps) {
           <div className="study-option-info">
             <div className="study-option-head">
               <h3>{title}</h3>
-              {final && <span className="study-option-badge">Final Iteration</span>}
+              {final && (
+                <span className="study-option-badge is-final">
+                  Final Prototype
+                </span>
+              )}
+              {staged && !final && (
+                <span className="study-option-badge">Early Iteration</span>
+              )}
             </div>
             <Points
               pros={pros}

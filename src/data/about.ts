@@ -1,7 +1,8 @@
 import type { ImageSource } from "../types/media";
 import { EMAILS, LINKS } from "./site";
 
-import portrait from "../assets/optimized/profile.webp";
+import portrait from "../assets/optimized/about-portrait.webp";
+import portraitSmall from "../assets/optimized/about-portrait-480.webp";
 
 // Skills
 
@@ -90,9 +91,14 @@ export const ABOUT_LINKS = [
 
 // Portrait
 
-export const ABOUT_PORTRAIT: ImageSource = {
+export const ABOUT_PORTRAIT: ImageSource & {
+  srcSet: string;
+  sizes: string;
+} = {
   src: portrait,
-  alt: "Kai Harashima",
-  width: 1200,
-  height: 1600,
+  srcSet: `${portraitSmall} 480w, ${portrait} 768w`,
+  sizes: "(max-width: 767px) calc(100vw - 40px), 33vw",
+  alt: "Kai Harashima, seen from behind, looking out over a creek in a sunlit redwood forest",
+  width: 768,
+  height: 1024,
 };

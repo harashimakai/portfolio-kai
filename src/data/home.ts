@@ -34,4 +34,8 @@ export const HOME_STATS_NARROW: Stat[] = [
 
 // Work
 
-export const HOME_WORK = WORK_ITEMS;
+const HOME_WORK_IDS = ["cuapts", "putmeon"];
+
+export const HOME_WORK = WORK_ITEMS.filter(({ id }) =>
+  HOME_WORK_IDS.includes(id),
+);

@@ -16,6 +16,7 @@ export {
 } from "./StudyText";
 export { default as Prompts } from "./StudyPrompts";
 export { default as Carousel } from "./StudyCarousel";
+export { default as Timeline } from "./StudyTimeline";
 
 // List blocks
 

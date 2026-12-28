@@ -2,7 +2,8 @@
 
 export const HOME_PATH = "/";
 export const ABOUT_PATH = "/about";
-export const CUAPTS_PATH = "/cuapts";
+export const CUAPTS_PATH = "/cuapts-llm";
+export const CUAPTS_LEGACY_PATH = "/cuapts";
 export const WORK_PATH = "/work";
 export const PUTMEON_PATH = "/putmeon";
 export const ART_PATH = "/art";

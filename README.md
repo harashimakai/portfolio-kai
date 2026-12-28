@@ -7,4 +7,4 @@ npm install
 npm run dev
 ```
 
-Routes: `/`, `/work`, `/art`, `/about`, `/cuapts`, `/putmeon`, `/template`.
+Routes: `/`, `/work`, `/art`, `/about`, `/cuapts-llm`, `/putmeon`, `/template`. `/cuapts` redirects to `/cuapts-llm`.
